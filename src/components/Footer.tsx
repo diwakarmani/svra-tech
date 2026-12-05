@@ -36,9 +36,9 @@ const Footer = () => (
         {/* Contact */}
         <div className="flex flex-col items-center">
           <h5 className="text-lg font-bold mb-4">Contact</h5>
-          <address className="not-italic space-y-3 text-sm text-gray-400">
+          <address className="not-italic inline-flex flex-col items-start gap-3 text-sm text-gray-400">
             {FOOTER_CONTACT.map(({ icon: Icon, label, value, href }) => (
-              <p key={label} className="flex items-center justify-center gap-2">
+              <p key={label} className="flex items-center gap-2">
                 <Icon size={16} style={{ color: BRAND_YELLOW }} className="shrink-0" aria-hidden />
                 <span className="sr-only">{label}:</span>
                 {href ? (
