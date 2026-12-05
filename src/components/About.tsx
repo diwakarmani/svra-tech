@@ -37,7 +37,7 @@ const About = () => {
           >
             <Image
               src="/images/about1.webp"
-              alt="SVRA Network Solutions"
+              alt="SVRA Technologies workspace"
               width={700}
               height={450}
               className="w-full h-auto object-cover"

@@ -4,6 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
+import BrandName from '@/components/BrandName';
+import { QUOTE_HREF } from '@/lib/siteInfo';
 
 const navItems = [
   { name: 'Home',     href: '/',         hash: ''         },
@@ -15,6 +17,7 @@ const navItems = [
 const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeHash, setActiveHash] = useState('');
+  const [isQuote, setIsQuote] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -27,17 +30,19 @@ const Navbar = () => {
   // Also clear hash state when navigating to a non-home page
   useEffect(() => {
     if (pathname !== '/') setActiveHash('');
+    setIsQuote(new URLSearchParams(window.location.search).get('type') === 'quote');
   }, [pathname]);
 
   const isActive = (item: (typeof navItems)[number]) => {
-    if (item.href === '/contact') return pathname === '/contact';
+    if (item.href === '/contact') return pathname === '/contact' && !isQuote;
     if (item.hash) return pathname === '/' && activeHash === item.hash;
     // Home: active on '/' only when no hash is set
     return pathname === '/' && activeHash === '';
   };
 
-  const handleHashClick = (hash: string) => {
+  const handleHashClick = (hash: string, quote = false) => {
     setActiveHash(hash);
+    setIsQuote(quote);
     setIsMobileMenuOpen(false);
   };
 
@@ -65,11 +70,11 @@ const Navbar = () => {
       >
         <Link
           href="/"
-          className="font-semibold text-lg"
+          className="text-lg"
           onClick={() => handleHashClick('')}
+          aria-label="SVRA Technologies Pvt. Ltd. – Home"
         >
-          <span style={{ color: '#FFC90E' }}>SVRA</span>
-          <span className="text-black"> Technologies Pvt Ltd</span>
+          <BrandName />
         </Link>
 
         <nav>
@@ -96,8 +101,8 @@ const Navbar = () => {
         </nav>
 
         <Link
-          href="/contact"
-          onClick={() => handleHashClick('')}
+          href={QUOTE_HREF}
+          onClick={() => handleHashClick('', true)}
           className="bg-black text-white text-sm px-5 py-2.5 rounded-full font-medium hover:bg-gray-800 transition"
         >
           Get a Quote
@@ -109,11 +114,10 @@ const Navbar = () => {
         <div className="flex items-center justify-between">
           <Link
             href="/"
-            className="font-semibold"
             onClick={() => handleHashClick('')}
+            aria-label="SVRA Technologies Pvt. Ltd. – Home"
           >
-            <span style={{ color: '#FFC90E' }}>SVRA</span>
-            <span className="text-black"> Technologies</span>
+            <BrandName />
           </Link>
           <button
             type="button"
@@ -151,8 +155,8 @@ const Navbar = () => {
                 })}
                 <li className="px-4 py-3">
                   <Link
-                    href="/contact"
-                    onClick={() => handleHashClick('')}
+                    href={QUOTE_HREF}
+                    onClick={() => handleHashClick('', true)}
                     className="inline-block bg-black text-white text-sm px-5 py-2.5 rounded-full font-medium"
                   >
                     Get a Quote

@@ -4,35 +4,36 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { QUOTE_HREF } from '@/lib/siteInfo';
 
 const services = [
   {
-    title: 'Security',
-    highlightWord: null,
-    image: '/images/security.jpg',
-    description:
-      'Protecting your information is our highest priority. Let us help you operate efficiently and securely.',
-  },
-  {
-    title: 'Network',
-    highlightWord: 'Solutions',
+    title: 'Web',
+    highlightWord: 'Development',
     image: '/images/network.jpg',
     description:
-      'We design, implement, secure, and maintain your network to ensure continuous connectivity around the clock.',
-  },
-  {
-    title: 'Remote',
-    highlightWord: 'Support',
-    image: '/images/remote.jpg',
-    description:
-      "Supporting remote employees is easy with us. We've chosen top-notch software to provide assistance to your team, wherever they may be.",
+      'Fast, responsive and SEO-friendly websites and web applications built on modern frameworks — from UI/UX design and development to hosting, launch and ongoing maintenance.',
   },
   {
     title: 'App',
     highlightWord: 'Development',
     image: '/images/app.jpg',
     description:
-      'Transform your ideas into powerful apps with our expert development services. From concept to launch, we work closely with you to create customized applications tailored to your specific needs.',
+      'Native and cross-platform mobile apps for iOS and Android. From concept and prototype to store launch and long-term support, tailored to how your business works.',
+  },
+  {
+    title: 'Remote',
+    highlightWord: 'Support',
+    image: '/images/remote.jpg',
+    description:
+      'Quick, secure help for your team wherever they work — proactive monitoring, troubleshooting and help-desk support, available around the clock.',
+  },
+  {
+    title: 'Security',
+    highlightWord: null,
+    image: '/images/security.jpg',
+    description:
+      'Protecting your information is our highest priority — endpoint protection, access control, backups and audits so you operate efficiently and securely.',
   },
 ];
 
@@ -76,7 +77,7 @@ const Services = () => {
             <motion.div
               key={svc.title}
               variants={cardVariants}
-              className="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-lg transition-shadow"
+              className="h-full flex flex-col bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100 hover:shadow-lg transition-shadow"
             >
               <div className="relative h-48">
                 <Image
@@ -86,8 +87,8 @@ const Services = () => {
                   className="object-cover"
                 />
               </div>
-              <div className="p-5">
-                <h3 className="text-lg font-bold mb-2">
+              <div className="p-6 flex-1">
+                <h3 className="text-lg font-bold mb-3">
                   {svc.title}{' '}
                   {svc.highlightWord && (
                     <span style={{ color: '#FFC90E' }}>{svc.highlightWord}</span>
@@ -107,7 +108,7 @@ const Services = () => {
           className="text-center mt-10"
         >
           <Link
-            href="/contact"
+            href={QUOTE_HREF}
             className="inline-block rounded-full px-8 py-3 font-semibold text-black transition hover:opacity-90"
             style={{ backgroundColor: '#FFC90E' }}
           >

@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { QUOTE_HREF } from '@/lib/siteInfo';
 
 const Hero = () => {
   return (
@@ -28,7 +29,7 @@ const Hero = () => {
         transition={{ duration: 0.7, ease: 'easeOut' }}
       >
         <p className="text-sm uppercase tracking-widest text-white/70 mb-4 font-medium">
-          Security · Network · Support · Development
+          Web · Apps · Support · Security
         </p>
         <h1 className="max-w-4xl text-4xl font-bold leading-tight md:text-5xl lg:text-6xl">
           Guiding You to the Best{' '}
@@ -42,7 +43,7 @@ const Hero = () => {
         </p>
         <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:gap-6">
           <Link
-            href="/contact"
+            href={QUOTE_HREF}
             className="rounded-full px-8 py-3 font-semibold text-black transition hover:opacity-90"
             style={{ backgroundColor: '#FFC90E' }}
           >

@@ -15,11 +15,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "SVRA Technologies Private Limited – Guiding You to the Best IT Solutions",
   description:
-    "SVRA Technologies Private Limited delivers managed IT services including security, network solutions, remote support, and app development. Based in Challapalli, AP, India. Available 24/7.",
+    "SVRA Technologies Private Limited delivers IT services including web development, app development, remote support and security. Based in Challapalli, AP, India. Available 24/7.",
   keywords: [
     "IT solutions",
     "managed IT",
-    "network solutions",
+    "web development",
     "cybersecurity",
     "remote support",
     "app development",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "SVRA Technologies Private Limited",
     description:
-      "Customized IT solutions tailored to your business goals. Security, networking, remote support, and app development.",
+      "Customized IT solutions tailored to your business goals. Web development, app development, remote support and security.",
     url: "https://svra-tech.com",
     siteName: "SVRA Technologies Private Limited",
     type: "website",
